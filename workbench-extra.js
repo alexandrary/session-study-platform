@@ -98,15 +98,15 @@ function render(){
 }
 render();
 const workbenchBaseHome=home;
-function home(){
+home=function(){
   const due=dueItems().length,cards=cardDueItems().length,weak=Object.keys(state.mastery||{}).filter(id=>status(id)===2||status(id)===3).length,minutes=[10,15,25,45,60].includes(Number(state.plannerMinutes))?Number(state.plannerMinutes):15;
   return workbenchBaseHome()+'<section class="session-flow"><div class="session-flow-top"><div><p class="eyebrow">ПЛАН НА СЕГОДНЯ · ПО ТВОИМ ДАННЫМ</p><h2>Один следующий шаг</h2><p>'+due+' вопрос(а) и '+cards+' карточек уже в очереди · '+weak+' слабых вопрос(а). Цифры считаются по реальным отметкам, пропуски дней ничего не выдумывают.</p></div><div class="training-controls"><label>Сколько есть времени?<select onchange="state.plannerMinutes=Number(this.value);save();render()"><option value="10" '+(minutes===10?'selected':'')+'>10 минут</option><option value="15" '+(minutes===15?'selected':'')+'>15 минут</option><option value="25" '+(minutes===25?'selected':'')+'>25 минут</option><option value="45" '+(minutes===45?'selected':'')+'>45 минут</option><option value="60" '+(minutes===60?'selected':'')+'>60 минут</option></select></label><button class="btn accent" onclick="startPlannerSession()">Начать план ↗</button></div></div><p class="muted">'+(due?'Приоритет — вопросы к повторению.':weak?'Приоритет — слабые вопросы.':'Очередь повторения пуста: начни со смешанной практики.')+' Карточки остаются в собственной очереди повторения.</p></section>';
-}
+};
 const workbenchBaseBuildTraining=buildTraining;
-function buildTraining(){
+buildTraining=function(){
   const before=state.studySession?.id;workbenchBaseBuildTraining();const s=state.studySession;if(!s||s.id===before||!s.tasks?.length)return;
   let used=0,steps=[];for(const t of s.tasks){const effort=Number(t.minutes)||3;if(used+effort>Number(s.minutes)&&steps.length)break;steps.push(t);used+=effort}
   s.tasks=steps.length?steps:[s.tasks[0]];s.items=[...new Set(s.tasks.map(t=>t.qid))];s.estimatedMinutes=used;s.cursor=0;s.completed={};s.responses={};s.checks={};s.selections={};s.checked={};save();render();
-}
+};
 function startPlannerSession(){page='session';render();const time=String(state.plannerMinutes||15),select=document.getElementById('sessionLength'),focus=document.getElementById('sessionFocus');if(select)select.value=time;if(focus)focus.value=dueItems().length?'due':Object.keys(state.mastery||{}).some(id=>status(id)===2||status(id)===3)?'weak':'balanced';buildTraining()}
 render();
