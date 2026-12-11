@@ -110,3 +110,9 @@ buildTraining=function(){
 };
 function startPlannerSession(){page='session';render();const time=String(state.plannerMinutes||15),select=document.getElementById('sessionLength'),focus=document.getElementById('sessionFocus');if(select)select.value=time;if(focus)focus.value=dueItems().length?'due':Object.keys(state.mastery||{}).some(id=>status(id)===2||status(id)===3)?'weak':'balanced';buildTraining()}
 render();
+const workbenchBaseSaveOral=saveOral;
+saveOral=function(result){
+  if(!oralQ)return;const id=oralQ.id.toLowerCase(),n=Number(result);recordStudy('orals',id);logStudyAttempt({kind:'oral',id,result:n,at:Date.now()});
+  if(n<=2){state.mastery[id]=2;state.passes[id]=false;delete state.oralEvidence[id];state.due[id]=Date.now();logStudyError({id,source:'устный прогон',prompt:oralQ.text,response:state.oralDraft?.[id]||'',detail:'Отметила, что ответ пока не получается без опоры. Вернись к плану ответа и попробуй снова.',key:id+'|oral|'+Date.now()});save();transientNotice='Устная попытка сохранена и поставлена в очередь повторения.';render();return}
+  if(status(id)<3)state.mastery[id]=3;state.due[id]=Date.now()+86400000;save();transientNotice=n===4?'Самостоятельный устный ответ сохранён как попытка; для официального статуса готовности нужна проверка в уроке.':'Ответ с опорой сохранён. Можно повторить завтра.';render();
+};
