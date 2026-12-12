@@ -223,7 +223,7 @@
       saveRef();
     },
     dimensionForTask(task) {
-      return ({quiz:'knowledge',recall:'knowledge',outline:'structure',oral:'oral',study:'material',card:'knowledge'})[task.type] || 'knowledge';
+      return ({quiz:'knowledge',recall:'knowledge',outline:'structure',oral:'oral',study:'material',card:'knowledge',map:'space'})[task.type] || 'knowledge';
     },
     errorTasks(course='all') {
       return (stateRef.errorLog||[]).filter(e=>e.status!=='confirmed' && (course==='all'||e.id?.startsWith(course+'-')));
@@ -356,7 +356,7 @@
       return {questions:data.questionCount,cards:total,typeCounts:data.typeCounts};
     },
     matrixRows() {
-      const dims=['material','knowledge','terms','causality','chronology','sources','structure','oral','review'];
+      const dims=['material','space','knowledge','terms','causality','chronology','sources','structure','oral','review'];
       return this.questionIds().map(qid=>{
         const [k,nText]=qid.split('-'),n=Number(nText), evidence=stateRef.assessmentEvidence?.[qid]||{};
         const route=window.routeData?.(k,n), raw=window.craftTickets?.[qid]||'';
