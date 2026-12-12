@@ -2,9 +2,12 @@
   "name": "session-study-platform",
   "private": true,
   "scripts": {
-    "test": "node --test tests/study-engine.test.cjs && node tests/app-integration.cjs",
+    "test": "node --test tests/study-engine.test.cjs && node tests/app-integration.cjs && node tests/release6-integration.cjs",
     "test:e2e": "node tests/browser-smoke.cjs",
     "audit:content": "node scripts/audit-content.cjs"
   },
-  "devDependencies": {"jsdom": "31.2.0", "playwright": "1.62.1"}
+  "devDependencies": {
+    "jsdom": "31.2.0",
+    "playwright": "1.62.1"
+  }
 }

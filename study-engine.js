@@ -39,6 +39,7 @@
       }
       this.migrateSchedules();
       this.rebuildIndex();
+      for(const e of s.errorLog)if(e.cardId&&!this.cardById(e.cardId)){e.itemId||=e.cardId;delete e.cardId;}
       saveRef();
     },
     get state() { return stateRef; },
@@ -78,12 +79,13 @@
       return ({'Ядро':'core','Понимание':'understanding','Углубление':'deepening','Синтез':'synthesis','Устный экзамен':'synthesis'})[label] || 'core';
     },
     rawDeck(qid, origin) {
+      if (origin === 'package') return window.learningPackages?.[qid]?.cards||[];
       if (origin === 'private') return stateRef?.privateDecks?.[qid] || [];
       if (origin === 'remnote') return window.remnoteDecks?.[qid] || [];
       if (origin === 'craft') {
         const explicit = window.craftFlashcards?.[qid];
         if (explicit?.length) return explicit;
-        return (window.craftPractice?.[qid] || []).map(q => {
+        return (window.craftPractice?.[qid] || []).filter(q=>['single','multi','order'].includes(q.type)).map(q => {
           const back = q.type === 'order' ? q.order.map((item, pos) => `${pos + 1}. ${q.items[item]}`).join('\n')
             : (q.type === 'multi' ? q.ok : [q.ok]).map(i => q.opts[i]).join('; ');
           return { front:q.q, back:`${back}${q.why ? `\n${q.why}` : ''}`, type:q.type === 'order' ? 'structural' : 'basic', origin:'craft' };
@@ -95,7 +97,7 @@
     },
     cardsFor(qid) {
       const found = new Map();
-      for (const origin of ['private','remnote','craft','lesson']) {
+      for (const origin of ['private','remnote','craft','lesson','package']) {
         for (const raw of this.rawDeck(qid, origin)) {
           const card = this.normalizeCard(qid, raw, origin);
           if (!card) continue;
@@ -110,7 +112,7 @@
           } else found.set(fingerprint, card);
         }
       }
-      return [...found.values()];
+      return [...found.values()].map(card=>stateRef?.cardEdits?.[card.id]?{...card,...stateRef.cardEdits[card.id],id:card.id,qid:card.qid,verificationRequired:true}:card);
     },
     tuple(card) { return [card.front, card.back, card.level, card.id, card.type, card.levelKey, card.extraDetails, card.tags]; },
     rebuildIndex() {
@@ -129,7 +131,7 @@
       }
       if (source === 'lesson') {
         const [k,n] = qid.split('-');
-        return (window.routeData?.(k,Number(n))?.flash || []).map(x => [x.q,x.a]);
+        return (window.routeData?.(k,Number(n))?.flash || []).map(x => Array.isArray(x)?x:[x.q,x.a]);
       }
       return [];
     },
@@ -156,18 +158,19 @@
       }
       s.migrations.cardIdsV1 = { at:Date.now(), mapped:Object.values(s.cardSchedules).filter(x=>x?.migratedFrom).length, archived:Object.keys(s.unmappedCardSchedules).length };
     },
-    dueCards({course='all', question='all', level='all', type='all', scope='due'} = {}) {
-      const now = Date.now(), all = this.questionIds(course).flatMap(qid => this.cardsFor(qid));
+    dueCards({course='all', question='all', level='all', type='all', scope='due', block='all'} = {}) {
+      const now = Date.now(), all = this.questionIds(course).filter(qid=>question==='all'||qid===question).flatMap(qid => this.cardsFor(qid));
       return all.filter(c => {
         const s = stateRef.cardSchedules?.[c.id];
         if (question !== 'all' && c.qid !== question) return false;
+        if(block!=='all'&&window.topicBlock?.(...c.qid.split('-').map((x,i)=>i?Number(x):x))!==block)return false;
         if (level !== 'all' && c.levelKey !== level && c.level !== level) return false;
         if (type !== 'all' && c.type !== type) return false;
       if (scope === 'due') return !!s && Number(s.due || 0) <= now;
       if (scope === 'today') return !!s && Number(s.due || 0) <= now + DAY;
       if (scope === 'overdue') return !!s && Number(s.due || 0) < now;
         if (scope === 'new') return !s;
-        if (scope === 'hard') return (s?.rating || 5) <= 2;
+        if (scope === 'hard') return Boolean(stateRef.problemCards?.[c.id]) || (s?.rating || 5) <= 2;
         return true;
       });
     },
@@ -177,14 +180,14 @@
       cardId=this.resolveCardId(cardId);
       const card = this.cardById(cardId), r = Math.max(1,Math.min(4,Number(rating)||1));
       if (!card) return null;
-      const s = stateRef; s.cardSchedules ||= {};
+      const s = stateRef; s.cardSchedules ||= {};s.cardUndo={cardId,qid:card.qid,schedule:s.cardSchedules[cardId]?JSON.parse(JSON.stringify(s.cardSchedules[cardId])):null,evidence:JSON.parse(JSON.stringify(s.assessmentEvidence[card.qid]||{})),errors:JSON.parse(JSON.stringify((s.errorLog||[]).filter(e=>e.cardId===cardId))),attempts:(s.studyAttempts||[]).filter(e=>e.card===cardId),deckRun:s.deckRun?JSON.parse(JSON.stringify(s.deckRun)):null};
       const prev = s.cardSchedules[cardId] || {}, now = Date.now();
       let interval = Number(prev.interval)||0, ease = Number(prev.ease)||2.5, reps = Number(prev.reps)||0;
       if (r === 1) { reps=0; interval=1; ease=Math.max(1.3,ease-.2); }
       else if (r === 2) { reps++; interval=Math.max(1,Math.round((interval||1)*1.2)); }
       else if (r === 3) { reps++; interval=interval<1?2:Math.max(2,Math.round(interval*ease)); }
       else { reps++; ease=Math.max(1.3,ease+.15); interval=interval<1?4:Math.max(3,Math.round(interval*ease*1.25)); }
-      s.cardSchedules[cardId] = {cardId,qid:card.qid,rating:r,reps,interval,ease,due:now+interval*DAY,last:now};
+      s.cardSchedules[cardId] = {cardId,qid:card.qid,rating:r,reps,interval,ease,due:now+(r===1?10*60000:interval*DAY),phase:r===1?'relearning':reps<2?'learning':'review',last:now};
       window.logStudyAttempt?.({kind:'card',id:card.qid,card:cardId,result:r,correct:r>=3,level:card.levelKey,type:card.type});
       window.recordStudy?.('cards', cardId);
       for (const dimension of this.dimensionsForCard(card)) this.recordEvidence(card.qid, dimension, r, {source:'card',itemId:cardId});
@@ -193,6 +196,7 @@
       saveRef();
       return s.cardSchedules[cardId];
     },
+    undoCardRating(){const u=stateRef.cardUndo;if(!u)return false;if(u.schedule)stateRef.cardSchedules[u.cardId]=u.schedule;else delete stateRef.cardSchedules[u.cardId];stateRef.assessmentEvidence[u.qid]=u.evidence;stateRef.errorLog=[...stateRef.errorLog.filter(e=>e.cardId!==u.cardId),...u.errors];stateRef.studyAttempts=[...stateRef.studyAttempts.filter(e=>e.card!==u.cardId),...u.attempts].sort((a,b)=>b.at-a.at);if(u.deckRun)stateRef.deckRun=u.deckRun;stateRef.cardUndo=null;saveRef();return true;},
     dimensionsForCard(card) {
       const explicit=(card.dimensions||[]).map(canonicalDimension).filter(Boolean);
       if (explicit.length) return [...new Set(explicit)];
@@ -211,17 +215,18 @@
     dimensionForCard(card) { return this.dimensionsForCard(card)[0] || 'knowledge'; },
     recordEvidence(qid, dimension, rating, meta = {}) {
       if (!qid || !dimension) return;
+      if(meta.source!=='card')stateRef.cardUndo=null;
       const rows = stateRef.assessmentEvidence ||= {};
       const q = rows[qid] ||= {};
       const now = Date.now(), item = q[dimension] ||= {attempts:0, successes:0, lastAt:0, score:null, items:[]};
       item.attempts++; item.successes += Number(rating) >= 3 ? 1 : 0;
-      item.score = Number(rating); item.lastAt = now;
+      item.score = Number(rating); item.lastAt = now;item.unitResults||={};const unitKey=meta.itemId||meta.taskId||meta.source;if(unitKey)item.unitResults[unitKey]={score:Number(rating),at:now,source:meta.source};
       item.items = [...new Set([...(item.items||[]),meta.itemId||meta.taskId||meta.source||''])].filter(Boolean).slice(-20);
     },
     logError(entry) {
       const s = stateRef, qid = entry.id || '', itemId = entry.cardId || entry.itemId || '', promptKey = norm(entry.prompt);
-      const stableItem = entry.cardId || entry.practiceId || entry.errorIdentity;
-      const identity = stableItem ? `${qid}|${stableItem}` : `${qid}|${entry.source||'practice'}|${promptKey}`;
+      const stableItem = entry.cardId || entry.practiceId || entry.errorIdentity || entry.itemId;
+      const identity = entry.errorIdentity || (stableItem ? `${qid}|${stableItem}` : `${qid}|${entry.source||'practice'}|${promptKey}`);
       const list = s.errorLog ||= [];
       let found = list.find(e => (e.identity || e.key) === identity && e.status !== 'confirmed');
       const now = Date.now();
@@ -234,7 +239,7 @@
         if (entry.response) found.response = entry.response;
         if (entry.detail) found.detail = entry.detail;
       } else {
-        found = {identity,key:identity,id:qid,itemId,cardId:itemId||undefined,source:entry.source||'практика',prompt:entry.prompt||'',response:entry.response||'',detail:entry.detail||'',status:'detected',occurrences:1,at:now,lastSeen:now};
+        found = {identity,key:identity,id:qid,itemId,cardId:entry.cardId||undefined,source:entry.source||'практика',prompt:entry.prompt||'',response:entry.response||'',detail:entry.detail||'',status:'detected',occurrences:1,at:now,lastSeen:now};
         list.unshift(found);
       }
       if (entry.response) found.response = entry.response;
@@ -255,9 +260,9 @@
       }
     },
     recordQuestionOutcome(qid, task, rating, response = '') {
-      const r=Number(rating), dimensions=[...(task.dimensions||[]),task.dimension||this.dimensionForTask(task)].map(canonicalDimension).filter(Boolean);
+      const r=Number(rating);stateRef.elementAttempts||={};const elementId=task.cardId||task.practiceId||task.id;if(elementId)stateRef.elementAttempts[elementId]=(stateRef.elementAttempts[elementId]||0)+1;const dimensions=[...(task.dimensions||[]),task.dimension||this.dimensionForTask(task)].map(canonicalDimension).filter(Boolean);
       for (const dim of new Set(dimensions)) this.recordEvidence(qid,dim,r,{source:task.type,itemId:task.cardId||task.practiceId||task.id});
-      window.logStudyAttempt?.({kind:task.type,id:qid,task:task.id,result:r,correct:r>=3,dimensions:[...new Set(dimensions)],dimension:dimensions[0]});
+      window.logStudyAttempt?.({kind:task.type,id:qid,task:task.id,itemId:elementId,result:r,correct:r>=3,dimensions:[...new Set(dimensions)],dimension:dimensions[0]});
       if (r<=2) this.logError({id:qid,cardId:task.cardId,itemId:task.practiceId||task.id,source:task.type,prompt:task.prompt||window.questionText?.(...qid.split('-').map((x,i)=>i?Number(x):x)),practiceId:task.practiceId,errorIdentity:task.errorIdentity,response,detail:task.expected||'Отметка означает, что этому конкретному элементу нужно вернуться.'});
       else { this.resolveMatchingErrors(task.cardId||task.practiceId||task.id,r); if(task.errorIdentity) this.resolveErrorByIdentity(task.errorIdentity,r); }
       saveRef();
@@ -288,6 +293,7 @@
       const minutes = ({study:4,card:1.5,quiz:2,recall:2.5,outline:3,oral:4,error:2.5})[type] || 2;
       return {qid,type,minutes,dimension:this.dimensionForTask({type}),...extra};
     },
+    exerciseId(qid,p){return p.id||'exercise:'+qid+':'+hash(norm(p.q||p.prompt||''));},
     attemptsFor(qid,type) { return (stateRef.studyAttempts||[]).filter(a=>a.id===qid && (!type||a.kind===type)).length; },
     makeQuestionBundle(qid, focus, difficulty) {
       const route=window.routeData?.(...qid.split('-').map((x,i)=>i?Number(x):x));
@@ -296,28 +302,29 @@
       const errorCardIds=new Set(err.map(e=>e.cardId).filter(Boolean));
       for (const e of err) {
         if (e.cardId) tasks.push(this.makeTask(qid,'card',{cardId:e.cardId,errorIdentity:e.identity||e.key,priority:100,minutes:1.5}));
-        else tasks.push(this.makeTask(qid,'error',{errorIdentity:e.identity||e.key,prompt:e.prompt,expected:e.detail,response:e.response,priority:95}));
+        else {const map=typeof mapExercises!=='undefined'?mapExercises.find(m=>e.itemId==='map:'+m.id||e.itemId?.startsWith('map:'+m.id+':')):null;tasks.push(this.makeTask(qid,map?'map':'error',{mapExerciseId:map?.id,dimension:map?.dimension||'geography',errorIdentity:e.identity||e.key,prompt:e.prompt,expected:e.detail,response:e.response,priority:95}));}
       }
       const due=cards.filter(c=>Number(schedules[c.id]?.due||0)<=Date.now() && (schedules[c.id]||errorCardIds.has(c.id)));
       for (const c of due) if (!errorCardIds.has(c.id)) tasks.push(this.makeTask(qid,'card',{cardId:c.id,direction:c.type==='bidirectional'&&((schedules[c.id]?.reps||0)%2===1)?'reverse':'forward',priority:90,minutes:1.5}));
       const unseen=cards.filter(c=>!schedules[c.id]);
       const hasAnyAttempts=this.attemptsFor(qid)>0;
-      if (!hasAnyAttempts && (route?.coverage==='full'||String(window.craftTickets?.[qid]||'').trim())) tasks.push(this.makeTask(qid,'study',{priority:72,material:true,minutes:4}));
+      if (!hasAnyAttempts && (route?.coverage==='full'||(String(window.craftTickets?.[qid]||'').trim()||window.craftManifest?.[qid]))) tasks.push(this.makeTask(qid,'study',{priority:72,material:true,minutes:4}));
       if (focus==='cards') {
         for (const c of unseen.slice(0,3)) tasks.push(this.makeTask(qid,'card',{cardId:c.id,direction:'forward',priority:60,minutes:1.5}));
         return tasks;
       }
       const practices=window.craftPractice?.[qid]||route?.quiz||[];
       if (practices.length) {
-        const start=this.attemptsFor(qid,'quiz') % practices.length;
+        const start=practices.map((p,i)=>({i,count:stateRef.elementAttempts?.[this.exerciseId(qid,p)]||0})).sort((a,b)=>a.count-b.count||a.i-b.i)[0].i;
         const p=practices[start];
-        tasks.push(this.makeTask(qid,'quiz',{practiceId:`${qid}:quiz:${start}`,practiceIndex:start,prompt:p.q,expected:p.why,priority:hasAnyAttempts?55:48,minutes:2}));
+        tasks.push(this.makeTask(qid,p.type==='open'||p.type==='cloze'?'recall':'quiz',{practiceId:this.exerciseId(qid,p),practiceIndex:start,practiceSource:window.craftPractice?.[qid]?.length?'craft':'route',dimension:p.dimension,prompt:p.q,expected:p.model||p.why,priority:hasAnyAttempts?55:48,minutes:2}));
       }
       if (unseen.length && !due.length) {
         const card=unseen[0];
         tasks.push(this.makeTask(qid,'card',{cardId:card.id,direction:'forward',priority:hasAnyAttempts?52:45,minutes:1.5}));
       }
-      if (route?.coverage==='full' && route.outline?.length>1) tasks.push(this.makeTask(qid,'outline',{priority:38,minutes:3}));
+      if ((route?.outline||window.learningPackages?.[qid]?.outline)?.length>1) tasks.push(this.makeTask(qid,'outline',{priority:38,minutes:3}));
+      const map=window.mapRegistry?.find(m=>m.questionIds.includes(qid));if(map)tasks.push(this.makeTask(qid,'map',{mapExerciseId:map.exerciseIds[0],dimension:'geography',priority:focus==='maps'?95:32,minutes:4}));
       tasks.push(this.makeTask(qid,'oral',{priority:30,minutes:4}));
       if (focus==='oral') return tasks.filter(x=>x.type==='oral'||x.type==='outline');
       if (difficulty==='recall') return tasks.filter(x=>['study','card','quiz','error'].includes(x.type));
@@ -353,7 +360,7 @@
       const tasks=[]; let elapsed=0, questionBundles=0;
       for (const qid of qids) {
         if (elapsed>=max) break;
-        let bundle=this.makeQuestionBundle(qid,focus,difficulty); if(errorOnly) bundle=bundle.filter(t=>t.type==='error'||Boolean(t.errorIdentity)); if(dimension==='material') bundle=[this.makeTask(qid,'study',{dimension:'material',priority:100,minutes:4})]; if(dimension){const matching=bundle.filter(t=>dimension==='material'?t.type==='study':dimension==='review'?(t.type==='card'||t.type==='error'):t.dimension===dimension||t.dimensions?.includes(dimension)||(t.type==='card'&&this.dimensionsForCard(this.cardById(t.cardId)||{}).includes(dimension)));bundle=dimension==='material'?bundle:(matching.length?matching:[this.makeTask(qid,'recall',{dimension,prompt:window.questionText?.(...qid.split('-').map((x,i)=>i?Number(x):x)),priority:80,minutes:3})])} bundle.sort((a,b)=>b.priority-a.priority);
+        let bundle=this.makeQuestionBundle(qid,focus,difficulty); if(errorOnly) bundle=bundle.filter(t=>t.type==='error'||Boolean(t.errorIdentity)); if(dimension==='material') bundle=[this.makeTask(qid,'study',{dimension:'material',priority:100,minutes:4})]; if(dimension){const matching=bundle.filter(t=>dimension==='material'?t.type==='study':dimension==='review'?(t.type==='card'||t.type==='error'):t.dimension===dimension||t.dimensions?.includes(dimension)||(t.type==='card'&&this.dimensionsForCard(this.cardById(t.cardId)||{}).includes(dimension)));bundle=dimension==='material'?bundle:matching} bundle.sort((a,b)=>b.priority-a.priority);
         if (!bundle.length) continue;
         let included=false;
         for (const task of bundle) {
@@ -379,7 +386,7 @@
       if (task.type==='card') {
         if (!s.revealed?.[taskId]) return false;
         this.rateCard(task.cardId,rating,response);
-      } else if (task.type!=='study') this.recordQuestionOutcome(task.qid,task,Number(rating),response);
+      } else if (!['study','map'].includes(task.type)) this.recordQuestionOutcome(task.qid,task,Number(rating),response);
       s.completed ||= {};
       s.completed[taskId]={rating:Number(rating),at:Date.now(),skipped:false,taskType:task.type};
       s.cursor++;
@@ -442,7 +449,7 @@
       return this.questionIds().map(qid=>{
         const [k,nText]=qid.split('-'),n=Number(nText), evidence=stateRef.assessmentEvidence?.[qid]||{};
         const route=window.routeData?.(k,n), raw=window.craftTickets?.[qid]||'';
-        const full=route?.coverage==='full'||String(raw).trim(), partial=route?.coverage==='partial'||Boolean(window.craftTicketStubs?.[qid]), material=Boolean(full||partial);
+        const full=route?.coverage==='full'||String(raw).trim()||window.craftManifest?.[qid], partial=route?.coverage==='partial'||Boolean(window.craftTicketStubs?.[qid]), material=Boolean(full||partial);
         const review=this.errorTasks().some(e=>e.id===qid)||this.cardsFor(qid).some(c=>{const sc=stateRef.cardSchedules?.[c.id];return !!sc&&sc.due<=Date.now()});
         const actual={...evidence,material:{available:material,kind:full?'full':partial?'partial':'missing',score:null},review:{available:true,needed:review,score:null}};
         return {qid,title:window.questionText?.(k,n)||'',dimensions:dims.map(d=>({key:d,result:actual[d]||null}))};

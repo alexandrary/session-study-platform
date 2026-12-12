@@ -10,12 +10,14 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 27111,
-      "cards": 30,
-      "exercises": 8,
+      "cards": 47,
+      "exercises": 15,
       "exerciseTypes": [
         "single",
         "multi",
-        "order"
+        "order",
+        "open",
+        "cloze"
       ],
       "chronology": 4,
       "oralCriteria": 5,
@@ -30,21 +32,23 @@
       "title": "Природные условия регионов древнего Востока и их воздействие на общественный и политический строй (теория путей развития обществ ранней древности И.М. Дьяконова).",
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
-      "materialCharacters": 27905,
-      "cards": 27,
-      "exercises": 8,
+      "materialCharacters": 27763,
+      "cards": 43,
+      "exercises": 15,
       "exerciseTypes": [
         "single",
         "multi",
-        "order"
+        "order",
+        "open",
+        "cloze"
       ],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "chronology": 4,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 1,
+      "maps": 2,
+      "mapExercises": 4,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-3",
@@ -52,12 +56,14 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 31444,
-      "cards": 34,
-      "exercises": 8,
+      "cards": 51,
+      "exercises": 15,
       "exerciseTypes": [
         "single",
         "multi",
-        "order"
+        "order",
+        "open",
+        "cloze"
       ],
       "chronology": 3,
       "oralCriteria": 5,
@@ -73,16 +79,19 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 29887,
-      "cards": 19,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
+      "cards": 41,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 6,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 1,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "east-5",
@@ -90,16 +99,19 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 34159,
-      "cards": 18,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
+      "cards": 40,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 8,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 2,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "east-6",
@@ -107,12 +119,14 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 51053,
-      "cards": 30,
-      "exercises": 8,
+      "cards": 52,
+      "exercises": 18,
       "exerciseTypes": [
         "single",
         "multi",
-        "order"
+        "order",
+        "open",
+        "cloze"
       ],
       "chronology": 3,
       "oralCriteria": 5,
@@ -128,16 +142,19 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 49559,
-      "cards": 20,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
+      "cards": 42,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 9,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 2,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "east-8",
@@ -145,16 +162,19 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 31042,
-      "cards": 18,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
+      "cards": 38,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 3,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 1,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "east-9",
@@ -162,16 +182,19 @@
       "block": "1. Происхождение цивилизаций",
       "material": "craft-full",
       "materialCharacters": 23816,
-      "cards": 22,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 44,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 11,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 1,
+      "maps": 4,
+      "mapExercises": 8,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-10",
@@ -179,16 +202,19 @@
       "block": "2. Древний Египет",
       "material": "craft-full",
       "materialCharacters": 11941,
-      "cards": 24,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 41,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 4,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 1,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-11",
@@ -196,16 +222,19 @@
       "block": "2. Древний Египет",
       "material": "craft-full",
       "materialCharacters": 11719,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 16,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 3,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 1,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-12",
@@ -213,16 +242,19 @@
       "block": "2. Древний Египет",
       "material": "craft-full",
       "materialCharacters": 27514,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 19,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 2,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 3,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-13",
@@ -230,16 +262,19 @@
       "block": "2. Древний Египет",
       "material": "craft-full",
       "materialCharacters": 30798,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 9,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 2,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-14",
@@ -247,16 +282,19 @@
       "block": "2. Древний Египет",
       "material": "craft-full",
       "materialCharacters": 33413,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 5,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 3,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "east-15",
@@ -264,16 +302,19 @@
       "block": "3. Месопотамия",
       "material": "craft-full",
       "materialCharacters": 32344,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 1,
-      "mapExercises": 1,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 10,
+      "oralCriteria": 6,
+      "answerOutline": 6,
+      "sourceReferences": 3,
+      "maps": 2,
+      "mapExercises": 3,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-16",
@@ -281,16 +322,19 @@
       "block": "3. Месопотамия",
       "material": "craft-full",
       "materialCharacters": 34782,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 8,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 2,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-17",
@@ -298,16 +342,19 @@
       "block": "3. Месопотамия",
       "material": "craft-full",
       "materialCharacters": 33779,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 8,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 4,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-18",
@@ -315,16 +362,19 @@
       "block": "5. Передняя Азия: царства и империи",
       "material": "craft-full",
       "materialCharacters": 26862,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 12,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 1,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-19",
@@ -332,16 +382,19 @@
       "block": "4. Международная система бронзового века",
       "material": "craft-full",
       "materialCharacters": 28774,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 8,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 1,
+      "maps": 2,
+      "mapExercises": 4,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-20",
@@ -349,16 +402,19 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 31708,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 7,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 1,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "east-21",
@@ -366,16 +422,19 @@
       "block": "5. Передняя Азия: царства и империи",
       "material": "craft-full",
       "materialCharacters": 43883,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 11,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 3,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-22",
@@ -383,16 +442,19 @@
       "block": "3. Месопотамия",
       "material": "craft-full",
       "materialCharacters": 32255,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 8,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 1,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "east-23",
@@ -400,16 +462,19 @@
       "block": "4. Международная система бронзового века",
       "material": "craft-full",
       "materialCharacters": 51185,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 1,
-      "mapExercises": 1,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 12,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 1,
+      "maps": 3,
+      "mapExercises": 5,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-24",
@@ -417,17 +482,18 @@
       "block": "5. Передняя Азия: царства и империи",
       "material": "craft-full",
       "materialCharacters": 39731,
-      "cards": 4,
-      "exercises": 8,
+      "cards": 26,
+      "exercises": 10,
       "exerciseTypes": [
-        "single"
+        "open",
+        "cloze"
       ],
-      "chronology": 0,
-      "oralCriteria": 6,
+      "chronology": 8,
+      "oralCriteria": 8,
       "answerOutline": 5,
       "sourceReferences": 2,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 1,
+      "mapExercises": 2,
       "completeLearningPackage": true
     },
     {
@@ -436,16 +502,19 @@
       "block": "6. Восточное Средиземноморье",
       "material": "craft-full",
       "materialCharacters": 53624,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 16,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 2,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-26",
@@ -453,16 +522,19 @@
       "block": "6. Восточное Средиземноморье",
       "material": "craft-full",
       "materialCharacters": 49304,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 10,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 2,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "east-27",
@@ -470,16 +542,19 @@
       "block": "5. Передняя Азия: царства и империи",
       "material": "craft-full",
       "materialCharacters": 56452,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 14,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 1,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-28",
@@ -487,37 +562,39 @@
       "block": "5. Передняя Азия: царства и империи",
       "material": "craft-full",
       "materialCharacters": 40645,
-      "cards": 12,
-      "exercises": 8,
+      "cards": 22,
+      "exercises": 10,
       "exerciseTypes": [
-        "single",
-        "order",
-        "multi"
+        "open",
+        "cloze"
       ],
-      "chronology": 0,
+      "chronology": 14,
       "oralCriteria": 6,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "answerOutline": 8,
+      "sourceReferences": 2,
+      "maps": 1,
+      "mapExercises": 2,
       "completeLearningPackage": true
     },
     {
       "qid": "east-29",
       "title": "Персидская держава Ахеменидов в V-IV вв. до н.э. Культура и религия древнего Ирана. Зороастризм как ранняя этическая религия.",
       "block": "5. Передняя Азия: царства и империи",
-      "material": "partial",
-      "materialCharacters": 0,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "material": "craft-full",
+      "materialCharacters": 56880,
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 13,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 1,
+      "maps": 2,
+      "mapExercises": 4,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-30",
@@ -525,16 +602,19 @@
       "block": "7. Древняя Индия",
       "material": "craft-full",
       "materialCharacters": 42946,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 1,
-      "mapExercises": 1,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 14,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 3,
+      "maps": 3,
+      "mapExercises": 5,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-31",
@@ -542,16 +622,19 @@
       "block": "7. Древняя Индия",
       "material": "craft-full",
       "materialCharacters": 48180,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 10,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 2,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-32",
@@ -559,16 +642,19 @@
       "block": "7. Древняя Индия",
       "material": "craft-full",
       "materialCharacters": 51658,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 17,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 3,
+      "maps": 5,
+      "mapExercises": 10,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-33",
@@ -576,16 +662,19 @@
       "block": "7. Древняя Индия",
       "material": "craft-full",
       "materialCharacters": 69497,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 9,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 2,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "east-34",
@@ -593,33 +682,39 @@
       "block": "8. Древний Китай",
       "material": "craft-full",
       "materialCharacters": 41483,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 14,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 3,
+      "maps": 3,
+      "mapExercises": 6,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-35",
       "title": "Древний Китай в I тыс. до н.э. (эпохи Чжоу, Чуньцю, Чжаньго).",
       "block": "8. Древний Китай",
-      "material": "partial",
-      "materialCharacters": 0,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "material": "craft-full",
+      "materialCharacters": 56398,
+      "cards": 22,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 17,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 3,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "east-36",
@@ -651,8 +746,8 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 2,
+      "mapExercises": 4,
       "completeLearningPackage": false
     },
     {
@@ -678,16 +773,19 @@
       "block": "14. Теория пространства",
       "material": "craft-full",
       "materialCharacters": 20842,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 15,
+      "exercises": 9,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 3,
+      "oralCriteria": 10,
+      "answerOutline": 10,
+      "sourceReferences": 2,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-2",
@@ -695,16 +793,19 @@
       "block": "19. Арабский мир и Африка",
       "material": "craft-full",
       "materialCharacters": 23866,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 20,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 8,
+      "oralCriteria": 5,
+      "answerOutline": 5,
+      "sourceReferences": 2,
+      "maps": 5,
+      "mapExercises": 10,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-3",
@@ -712,16 +813,18 @@
       "block": "14. Теория пространства",
       "material": "craft-full",
       "materialCharacters": 19314,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 10,
+      "exercises": 8,
+      "exerciseTypes": [
+        "open"
+      ],
+      "chronology": 1,
+      "oralCriteria": 10,
+      "answerOutline": 10,
+      "sourceReferences": 2,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-4",
@@ -729,16 +832,19 @@
       "block": "16. Средневековая Европа",
       "material": "craft-full",
       "materialCharacters": 25651,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 18,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 8,
+      "oralCriteria": 5,
+      "answerOutline": 5,
+      "sourceReferences": 2,
+      "maps": 8,
+      "mapExercises": 16,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-5",
@@ -746,16 +852,19 @@
       "block": "14. Теория пространства",
       "material": "craft-full",
       "materialCharacters": 30847,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
+      "cards": 12,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
       "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "oralCriteria": 5,
+      "answerOutline": 5,
+      "sourceReferences": 2,
+      "maps": 2,
+      "mapExercises": 4,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-6",
@@ -763,16 +872,18 @@
       "block": "19. Арабский мир и Африка",
       "material": "craft-full",
       "materialCharacters": 29735,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 16,
+      "exercises": 8,
+      "exerciseTypes": [
+        "open"
+      ],
+      "chronology": 9,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 4,
+      "maps": 3,
+      "mapExercises": 6,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-7",
@@ -780,16 +891,19 @@
       "block": "15. Древний мир",
       "material": "craft-full",
       "materialCharacters": 14601,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 13,
+      "exercises": 9,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 1,
+      "oralCriteria": 6,
+      "answerOutline": 6,
+      "sourceReferences": 1,
+      "maps": 2,
+      "mapExercises": 4,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-8",
@@ -814,16 +928,18 @@
       "block": "16. Средневековая Европа",
       "material": "craft-full",
       "materialCharacters": 13574,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
+      "cards": 11,
+      "exercises": 8,
+      "exerciseTypes": [
+        "open"
+      ],
       "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "oralCriteria": 6,
+      "answerOutline": 6,
+      "sourceReferences": 1,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-10",
@@ -848,16 +964,19 @@
       "block": "18. Азиатские цивилизации",
       "material": "craft-full",
       "materialCharacters": 18550,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 18,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 8,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 2,
+      "maps": 2,
+      "mapExercises": 4,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-12",
@@ -872,8 +991,8 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 2,
+      "mapExercises": 4,
       "completeLearningPackage": false
     },
     {
@@ -889,8 +1008,8 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 3,
+      "mapExercises": 6,
       "completeLearningPackage": false
     },
     {
@@ -916,16 +1035,19 @@
       "block": "16. Средневековая Европа",
       "material": "craft-full",
       "materialCharacters": 15355,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 14,
+      "exercises": 9,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 2,
+      "oralCriteria": 6,
+      "answerOutline": 6,
+      "sourceReferences": 1,
+      "maps": 2,
+      "mapExercises": 4,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-16",
@@ -933,16 +1055,19 @@
       "block": "18. Азиатские цивилизации",
       "material": "craft-full",
       "materialCharacters": 24592,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 16,
+      "exercises": 9,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 8,
+      "oralCriteria": 7,
+      "answerOutline": 7,
+      "sourceReferences": 1,
+      "maps": 2,
+      "mapExercises": 4,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-17",
@@ -950,16 +1075,19 @@
       "block": "17. Русь и Северная Европа",
       "material": "craft-full",
       "materialCharacters": 21018,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 14,
+      "exercises": 10,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 3,
+      "oralCriteria": 10,
+      "answerOutline": 10,
+      "sourceReferences": 1,
+      "maps": 1,
+      "mapExercises": 2,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-18",
@@ -967,16 +1095,18 @@
       "block": "18. Азиатские цивилизации",
       "material": "craft-full",
       "materialCharacters": 22029,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 14,
+      "exercises": 8,
+      "exerciseTypes": [
+        "open"
+      ],
+      "chronology": 8,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 2,
+      "maps": 8,
+      "mapExercises": 16,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-19",
@@ -984,16 +1114,19 @@
       "block": "16. Средневековая Европа",
       "material": "craft-full",
       "materialCharacters": 22093,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
+      "cards": 10,
+      "exercises": 9,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
       "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "oralCriteria": 10,
+      "answerOutline": 10,
+      "sourceReferences": 2,
+      "maps": 2,
+      "mapExercises": 4,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-20",
@@ -1001,16 +1134,19 @@
       "block": "15. Древний мир",
       "material": "craft-full",
       "materialCharacters": 16222,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 17,
+      "exercises": 9,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 6,
+      "oralCriteria": 5,
+      "answerOutline": 5,
+      "sourceReferences": 1,
+      "maps": 9,
+      "mapExercises": 18,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-21",
@@ -1035,16 +1171,19 @@
       "block": "15. Древний мир",
       "material": "craft-full",
       "materialCharacters": 22077,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 15,
+      "exercises": 9,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 10,
+      "oralCriteria": 8,
+      "answerOutline": 8,
+      "sourceReferences": 2,
+      "maps": 8,
+      "mapExercises": 16,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-23",
@@ -1069,16 +1208,19 @@
       "block": "18. Азиатские цивилизации",
       "material": "craft-full",
       "materialCharacters": 22571,
-      "cards": 0,
-      "exercises": 0,
-      "exerciseTypes": [],
-      "chronology": 0,
-      "oralCriteria": 0,
-      "answerOutline": 0,
-      "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
-      "completeLearningPackage": false
+      "cards": 15,
+      "exercises": 9,
+      "exerciseTypes": [
+        "open",
+        "cloze"
+      ],
+      "chronology": 12,
+      "oralCriteria": 5,
+      "answerOutline": 5,
+      "sourceReferences": 2,
+      "maps": 9,
+      "mapExercises": 18,
+      "completeLearningPackage": true
     },
     {
       "qid": "geo-25",
@@ -1129,8 +1271,8 @@
       "oralCriteria": 6,
       "answerOutline": 6,
       "sourceReferences": 4,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 4,
+      "mapExercises": 8,
       "completeLearningPackage": true
     },
     {
@@ -1148,8 +1290,8 @@
       "oralCriteria": 6,
       "answerOutline": 7,
       "sourceReferences": 5,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 2,
+      "mapExercises": 4,
       "completeLearningPackage": true
     },
     {
@@ -1201,8 +1343,8 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 1,
+      "mapExercises": 2,
       "completeLearningPackage": false
     },
     {
@@ -1286,8 +1428,8 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 2,
+      "mapExercises": 4,
       "completeLearningPackage": false
     },
     {
@@ -1354,8 +1496,8 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 2,
+      "mapExercises": 4,
       "completeLearningPackage": false
     },
     {
@@ -1371,8 +1513,8 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 1,
+      "mapExercises": 2,
       "completeLearningPackage": false
     },
     {
@@ -1388,8 +1530,8 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 2,
+      "mapExercises": 4,
       "completeLearningPackage": false
     },
     {
@@ -1405,8 +1547,8 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 1,
+      "mapExercises": 2,
       "completeLearningPackage": false
     },
     {
@@ -1422,19 +1564,19 @@
       "oralCriteria": 0,
       "answerOutline": 0,
       "sourceReferences": 0,
-      "maps": 0,
-      "mapExercises": 0,
+      "maps": 1,
+      "mapExercises": 2,
       "completeLearningPackage": false
     }
   ],
   "totals": {
-    "cards": 272,
-    "questionsWithCards": 15,
-    "exercises": 72,
-    "questionsWithExercises": 9,
-    "questionsWithOralCriteria": 8,
-    "maps": 5,
-    "mapExercises": 5,
-    "completeLearningPackages": 8
+    "cards": 1246,
+    "questionsWithCards": 55,
+    "exercises": 551,
+    "questionsWithExercises": 55,
+    "questionsWithOralCriteria": 55,
+    "maps": 64,
+    "mapExercises": 123,
+    "completeLearningPackages": 55
   }
 }

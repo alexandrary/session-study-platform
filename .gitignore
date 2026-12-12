@@ -2,3 +2,5 @@
 private-study-data/
 remnote-incoming/
 *.user-progress.json
+
+test-results/
