@@ -10,7 +10,7 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 27111,
-      "cards": 27,
+      "cards": 30,
       "exercises": 8,
       "exerciseTypes": [
         "single",
@@ -52,7 +52,7 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 31444,
-      "cards": 30,
+      "cards": 34,
       "exercises": 8,
       "exerciseTypes": [
         "single",
@@ -107,7 +107,7 @@
       "block": "9. Теория древневосточных обществ",
       "material": "craft-full",
       "materialCharacters": 51053,
-      "cards": 27,
+      "cards": 30,
       "exercises": 8,
       "exerciseTypes": [
         "single",
@@ -1120,7 +1120,7 @@
       "block": "10. Формирование Древней Руси",
       "material": "route-full",
       "materialCharacters": 0,
-      "cards": 0,
+      "cards": 4,
       "exercises": 8,
       "exerciseTypes": [
         "single"
@@ -1131,7 +1131,7 @@
       "sourceReferences": 4,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "rus-2",
@@ -1139,7 +1139,7 @@
       "block": "10. Формирование Древней Руси",
       "material": "route-full",
       "materialCharacters": 0,
-      "cards": 0,
+      "cards": 5,
       "exercises": 8,
       "exerciseTypes": [
         "single"
@@ -1150,7 +1150,7 @@
       "sourceReferences": 5,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "rus-3",
@@ -1158,7 +1158,7 @@
       "block": "10. Формирование Древней Руси",
       "material": "route-full",
       "materialCharacters": 0,
-      "cards": 0,
+      "cards": 5,
       "exercises": 8,
       "exerciseTypes": [
         "single"
@@ -1169,7 +1169,7 @@
       "sourceReferences": 4,
       "maps": 0,
       "mapExercises": 0,
-      "completeLearningPackage": false
+      "completeLearningPackage": true
     },
     {
       "qid": "rus-4",
@@ -1428,13 +1428,13 @@
     }
   ],
   "totals": {
-    "cards": 248,
-    "questionsWithCards": 12,
+    "cards": 272,
+    "questionsWithCards": 15,
     "exercises": 72,
     "questionsWithExercises": 9,
     "questionsWithOralCriteria": 8,
     "maps": 5,
     "mapExercises": 5,
-    "completeLearningPackages": 5
+    "completeLearningPackages": 8
   }
 }

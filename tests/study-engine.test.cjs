@@ -89,3 +89,14 @@ test('partial private imports merge and stable card IDs survive content edits',(
   assert.equal(engine.cardsFor('east-2').length,1);
   assert.equal(res.updated,1);
 });
+
+
+test('lesson tuple cards and object cards share canonical IDs and schedules',()=>{
+ const {engine,window,state}=setup();
+ window.routeData=()=>({flash:[['Причина','Объяснение']]});
+ const card=engine.cardsFor('east-1')[0];
+ assert(card);engine.rateCard(card.id,4);
+ window.routeData=()=>({flash:[{q:'Причина',a:'Объяснение'}]});
+ const same=engine.cardsFor('east-1')[0];
+ assert.equal(same.id,card.id);assert.equal(engine.scheduleFor(same.id).reps,1);
+});

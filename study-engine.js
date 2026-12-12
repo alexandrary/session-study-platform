@@ -91,7 +91,7 @@
       }
       const [course, n] = qid.split('-');
       const d = window.routeData?.(course, Number(n));
-      return (d?.flash || []).map(x => ({front:x.q,back:x.a,level:x.level,type:x.type,origin:'lesson'}));
+      return d?.flash || [];
     },
     cardsFor(qid) {
       const found = new Map();
