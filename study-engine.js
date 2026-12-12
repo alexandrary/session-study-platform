@@ -257,7 +257,7 @@
     recordQuestionOutcome(qid, task, rating, response = '') {
       const r=Number(rating), dimensions=[...(task.dimensions||[]),task.dimension||this.dimensionForTask(task)].map(canonicalDimension).filter(Boolean);
       for (const dim of new Set(dimensions)) this.recordEvidence(qid,dim,r,{source:task.type,itemId:task.cardId||task.practiceId||task.id});
-      window.logStudyAttempt?.({kind:task.type,id:qid,task:task.id,result:r,correct:r>=3,dimension:dim});
+      window.logStudyAttempt?.({kind:task.type,id:qid,task:task.id,result:r,correct:r>=3,dimensions:[...new Set(dimensions)],dimension:dimensions[0]});
       if (r<=2) this.logError({id:qid,cardId:task.cardId,itemId:task.practiceId||task.id,source:task.type,prompt:task.prompt||window.questionText?.(...qid.split('-').map((x,i)=>i?Number(x):x)),practiceId:task.practiceId,errorIdentity:task.errorIdentity,response,detail:task.expected||'Отметка означает, что этому конкретному элементу нужно вернуться.'});
       else { this.resolveMatchingErrors(task.cardId||task.practiceId||task.id,r); if(task.errorIdentity) this.resolveErrorByIdentity(task.errorIdentity,r); }
       saveRef();
