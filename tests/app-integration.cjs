@@ -11,6 +11,7 @@ run("page='catalog';render()");const cf=w.document.getElementById('courseFilter'
 run("delete state.passes['east-38'];craftRun={id:'east-38',graded:{}};finishCraftPractice('east-38')");assert.equal(run("state.passes['east-38']"),undefined);
 run("openQuestion('east',1);setCraftTab('craft-oral','east-1')");w.document.getElementById('craftOralDraft').value='Коротко';run("submitCraftOral('east-1',3)");assert.equal(run("state.craftOralDraft['east-1']"),'Коротко');
 run("page='mapLab';openMapExercise('near-east-1450');submitMapExercise('near-east-1450')");assert(!run("state.mapPractice.results['near-east-1450']"));
+run("state.mapPractice.marker={x:48,y:24};selectMapOption(0);submitMapExercise('near-east-1450')");assert(w.document.querySelector('.map-feedback'));assert.equal(run("state.mapPractice.history.length"),1);run("openMapExercise('near-east-1450')");assert.equal(run("state.mapPractice.results['near-east-1450'].attempts"),1);
 assert.equal(errors.length,0,errors.join('\n'));
 console.log(JSON.stringify({screens,questions,tabs,officialGeoTickets:14,emptyPracticeRejected:true,shortOralSaved:true,emptyMapRejected:true,renderErrors:errors}));dom.window.close()}
 module.exports={loadApp};
