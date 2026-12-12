@@ -34,10 +34,10 @@ function submitMapExerciseByIndex(i){if(mapExercises[i])submitMapExercise(mapExe
 function submitMapExercise(id){
  const x=mapExercises.find(m=>m.id===id),p=state.mapPractice||{},selected=Number(p.selectedOption);if(!x||!Number.isInteger(selected))return;
  const marker=p.marker,markerCorrect=!!(x.target&&marker&&Math.hypot((marker.x-x.target.x)/x.target.rx,(marker.y-x.target.y)/x.target.ry)<=1),choiceCorrect=selected===x.correct,rating=x.target?(markerCorrect&&choiceCorrect?4:markerCorrect||choiceCorrect?3:1):(choiceCorrect?3:1),results=p.results||{},previous=results[id]||{},at=Date.now();
- results[id]={completedAt:at,lastAt:at,attempts:(previous.attempts||0)+1,rating,markerCorrect,choiceCorrect,selectedOption:selected};p.results=results;
- StudyEngine.recordEvidence(x.qid,'space',rating,{source:'map',itemId:'map:'+x.id});
- if(rating<=2)StudyEngine.logError({id:x.qid,practiceId:'map:'+x.id,source:'Карта · '+x.region,prompt:x.question,response:x.options[selected],detail:x.explanation});
- else StudyEngine.resolveMatchingErrors('map:'+x.id,rating);
+ results[id]={completedAt:at,lastAt:at,attempts:(previous.attempts||0)+1,rating,markerCorrect,choiceCorrect,selectedOption:selected,spatialScore:x.target?(markerCorrect?4:1):null,interpretationScore:choiceCorrect?4:1};p.results=results;
+ // Keep map placement and historical interpretation as independent skills.
+ // Correct reasoning cannot turn an incorrect location into a spatial success.
+ StudyEngine.recordMapOutcome(x.qid,x.id,{hasLocation:Boolean(x.target),locationCorrect:markerCorrect,interpretationCorrect:choiceCorrect,interpretationDimension:x.interpretationDimension,locationPrompt:x.prompt,locationResponse:x.target&&!markerCorrect?'Метка поставлена вне области: '+x.target.label:'',interpretationPrompt:x.question,interpretationResponse:x.options[selected],interpretationDetail:x.explanation,caution:x.caution});
  recordStudy('map',x.id);save();render();
 }
 document.addEventListener('click',function(e){
