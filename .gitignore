@@ -1,0 +1,4 @@
+# Personal study data stays on the learner's device and out of the public repo.
+private-study-data/
+remnote-incoming/
+*.user-progress.json
