@@ -100,3 +100,19 @@ test('lesson tuple cards and object cards share canonical IDs and schedules',()=
  const same=engine.cardsFor('east-1')[0];
  assert.equal(same.id,card.id);assert.equal(engine.scheduleFor(same.id).reps,1);
 });
+
+test('exercise mistakes remain exercise mistakes and repeated failures are grouped',()=>{
+ const {engine}=setup();
+ engine.recordQuestionOutcome('east-1',{type:'recall',practiceId:'exercise:east-1:term',prompt:'Понятие',expected:'Определение'},1);
+ const first=engine.errorTasks()[0];assert.equal(first.cardId,undefined);assert.equal(first.itemId,'exercise:east-1:term');
+ engine.recordQuestionOutcome('east-1',{type:'error',errorIdentity:first.identity,prompt:'Понятие'},1);
+ assert.equal(engine.errorTasks().length,1);assert.equal(engine.errorTasks()[0].occurrences,2);
+});
+test('exercise selection follows the same history after array insertion',()=>{
+ const practices=[{id:'p-a',q:'Первый',type:'single',opts:['Да','Нет'],ok:0},{id:'p-b',q:'Второй',type:'single',opts:['Да','Нет'],ok:0}];
+ const {engine,window}=setup({craftPractice:{'east-1':practices}});
+ const chosen=engine.makeQuestionBundle('east-1','balanced','explain').find(t=>t.type==='quiz');assert.equal(chosen.practiceId,'p-a');
+ engine.recordQuestionOutcome('east-1',{type:'quiz',practiceId:chosen.practiceId},4);
+ assert.equal(engine.makeQuestionBundle('east-1','balanced','explain').find(t=>t.type==='quiz').practiceId,'p-b');
+ const before=engine.exerciseId('east-1',{q:'Постоянное задание'});practices.unshift({q:'Новое'});assert.equal(engine.exerciseId('east-1',{q:'Постоянное задание'}),before);
+});
