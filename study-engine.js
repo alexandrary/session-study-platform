@@ -120,6 +120,23 @@
       for (const qid of this.questionIds()) for (const card of this.cardsFor(qid)) this.index.set(card.id, card);
     },
     cardById(id) { const resolved=this.resolveCardId(id); return this.index?.get(resolved) || this.questionIds().flatMap(q => this.cardsFor(q)).find(c => c.id === resolved) || null; },
+    recoverDeckReferences(run) {
+      const references=Array.isArray(run?.cardIds)?run.cardIds:[],resolved=[],unknown=[];
+      for(let index=0;index<references.length;index++){
+        const ref=references[index];let card=this.cardById(ref);
+        if(!card&&typeof ref==='string'){
+          const parts=ref.split('::');
+          if(parts.length===3&&/^\d+$/.test(parts[2])&&['craft','remnote','lesson'].includes(parts[1])){
+            const raw=this.legacyDeck(parts[0],parts[1])[Number(parts[2])],old=raw?this.normalizeCard(parts[0],raw,parts[1]):null;
+            const matches=old?this.cardsFor(parts[0]).filter(c=>norm(c.front)===norm(old.front)&&norm(c.back)===norm(old.back)):[];
+            if(matches.length===1)card=matches[0];
+          }
+        }
+        if(card)resolved.push({index,id:card.id});else unknown.push({index,reference:ref});
+      }
+      const oldCursor=Math.max(0,Number(run?.cursor)||0),cursor=resolved.filter(x=>x.index<oldCursor).length;
+      return {ids:resolved.map(x=>x.id),cursor,remaining:Math.max(0,resolved.length-cursor),unknown,sameCurrent:resolved.some(x=>x.index===oldCursor)};
+    },
     legacyDeck(qid, source) {
       if (source === 'remnote') return (window.remnoteDecks?.[qid] || []).map(c => [c.front,c.back,c.level,c.id,c.type,c.levelKey]);
       if (source === 'craft') {

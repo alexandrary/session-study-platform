@@ -4,3 +4,5 @@ remnote-incoming/
 *.user-progress.json
 
 test-results/
+
+node_modules/

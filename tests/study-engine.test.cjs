@@ -116,3 +116,5 @@ test('exercise selection follows the same history after array insertion',()=>{
  assert.equal(engine.makeQuestionBundle('east-1','balanced','explain').find(t=>t.type==='quiz').practiceId,'p-b');
  const before=engine.exerciseId('east-1',{q:'Постоянное задание'});practices.unshift({q:'Новое'});assert.equal(engine.exerciseId('east-1',{q:'Постоянное задание'}),before);
 });
+
+test('legacy deck queues recover only matching cards and preserve the cursor',()=>{const {engine}=setup({remnoteDecks:{'east-1':[{front:'Вопрос',back:'Ответ'}]}});const id=engine.cardsFor('east-1')[0].id,old={cardIds:['unknown-before','east-1::remnote::0','unknown-after'],cursor:1,scratch:'Черновик'};const r=engine.recoverDeckReferences(old);assert.equal(r.ids[0],id);assert.equal(r.cursor,0);assert.equal(r.remaining,1);assert.equal(r.unknown.length,2);assert.equal(r.sameCurrent,true);assert.equal(old.cardIds.length,3);assert.equal(old.scratch,'Черновик')});
